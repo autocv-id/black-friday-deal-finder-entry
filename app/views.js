@@ -60,18 +60,35 @@ export function showdownCard(g) {
 
 export function listPage(deals, shown, state, counts) {
   const newLow = deals.filter((d) => d.verdict === 'NEW LOW').length;
-  const strong = deals.filter((d) => d.verdict === 'STRONG').length;
   const inflated = deals.filter((d) => d.verdict === 'INFLATED').length;
+  const topNewLow = [...deals]
+    .filter((d) => d.verdict === 'NEW LOW')
+    .sort((a, b) => saved(b) - saved(a))
+    .slice(0, 3);
+  const windowHtml = topNewLow
+    .map(
+      (d) =>
+        `<div class="mini"><span class="t">${escape(d.title)}</span><span class="p">${usd(d.price)}</span><span class="o">${percentOff(d)}% off</span></div>`,
+    )
+    .join('');
   const showdownHtml = counts.showdowns.length
-    ? `<section aria-label="Same product, different stores"><h2>Same product, different stores</h2>
+    ? `<section class="ground-surface" aria-label="Same product, different stores"><div class="wrap"><h2>Same product, different stores</h2>
 <p class="section-note">We checked the same product at two or more stores. The cheapest one wins.</p>
-<div class="grid">${counts.showdowns.slice(0, 4).map(showdownCard).join('')}</div>
-<p><a href="#/compare">See every showdown</a></p></section>`
+<div class="grid">${counts.showdowns.slice(0, 3).map(showdownCard).join('')}</div>
+<p><a class="btn btn--secondary" href="#/compare">See every showdown</a></p></div></section>`
     : '';
-  return `<section class="intro">
-  <h1>Black Friday deals, checked today</h1>
-  <p class="lede">${deals.length} deals at ${counts.stores} stores, checked 28 Nov 2026 — ${usd(counts.totalSaved)} in total savings. ${newLow} new lows, ${strong} strong deals, ${inflated} inflated prices called out — and the routine ones are labelled as routine.</p>
-</section>
+  return `<section class="hero" data-enter aria-labelledby="hero-h"><div class="wrap hero-grid">
+  <div class="hero-text">
+    <h1 id="hero-h">Black Friday deals, checked today</h1>
+    <p class="lede">${deals.length} deals at ${counts.stores} stores, checked 28 Nov 2026. Every price read at the store, every verdict our own.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="hero-window">${windowHtml}</div>
+    <div class="hero-result"><span class="big">${usd(counts.totalSaved)}</span><span class="cap">saved across ${deals.length} checked deals — ${newLow} new lows, ${inflated} inflated prices called out</span></div>
+  </div>
+</div></section>
+<section class="board" aria-label="Deals"><div class="wrap">
+<h2 class="sr-only">All deals</h2>
 <section aria-label="Filters" class="controls">
   <label>Search <input id="q" type="search" value="${escape(state.q)}" placeholder="Search products, stores"></label>
   <label>Category <select id="category">${counts.categories
@@ -100,7 +117,9 @@ export function listPage(deals, shown, state, counts) {
 </section>
 <p class="count" role="status">${shown.length} of ${deals.length} deals</p>
 ${dealRows(shown)}
-${showdownHtml}`;
+</div></section>
+${showdownHtml}
+<section class="moment"><div class="wrap"><p class="statement">A discount is only real if the usual price was real.</p></div></section>`;
 }
 
 export function dealPage(d, siblings) {
@@ -116,7 +135,7 @@ export function dealPage(d, siblings) {
           )
           .join('')}</ul></section>`
       : '';
-  return `<p><a href="#/">&larr; All deals</a></p>
+  return `<div class="wrap page"><p><a href="#/">&larr; All deals</a></p>
 <article class="detail">
   <div class="card-top"><h1>${escape(d.title)}</h1>${verdictChip(d.verdict)}</div>
   <p class="meta">${escape(d.store)} · ${escape(d.category)}</p>
@@ -135,14 +154,15 @@ export function dealPage(d, siblings) {
   </dl>
   <p><a class="store-link primary" href="${escape(d.url)}" rel="noopener">Find it at ${escape(d.store)}</a></p>
 </article>
-${sib}`;
+${sib}</div>`;
 }
 
 export function comparePage(groups) {
-  if (!groups.length) return '<h1>Showdowns</h1><p class="empty">No product was checked at two stores.</p>';
-  return `<h1>Same product, different stores</h1>
+  if (!groups.length) return '<div class="wrap page"><h1>Showdowns</h1><p class="empty">No product was checked at two stores.</p></div>';
+  return `<div class="wrap page"><h1>Same product, different stores</h1>
+<h2 class="sr-only">All showdowns</h2>
 <p class="lede">${groups.length} products checked at two or more stores. Prices are the ones we read on 28 Nov 2026.</p>
-<div class="grid">${groups.map(showdownCard).join('')}</div>`;
+<div class="grid">${groups.map(showdownCard).join('')}</div></div>`;
 }
 
 export function compareDetail(g) {
@@ -154,12 +174,12 @@ export function compareDetail(g) {
       }<a href="#/deal/${encodeURIComponent(r.id)}">Details</a> <a href="${escape(r.url)}" rel="noopener">Store</a></li>`,
     )
     .join('');
-  return `<p><a href="#/compare">&larr; All showdowns</a></p>
+  return `<div class="wrap page"><p><a href="#/compare">&larr; All showdowns</a></p>
 <h1>${escape(g.title)}</h1>
 <p class="lede">${escape(compareNote(g))} — a ${usd(g.gap)} spread between the cheapest and priciest store we checked.</p>
-<ul class="versus detail-versus">${rows}</ul>`;
+<ul class="versus detail-versus">${rows}</ul></div>`;
 }
 
 export function missingPage() {
-  return '<h1>Not found</h1><p>There is no deal at this address. <a href="#/">See all deals</a>.</p>';
+  return '<div class="wrap page"><h1>Not found</h1><p>There is no deal at this address. <a href="#/">See all deals</a>.</p></div>';
 }

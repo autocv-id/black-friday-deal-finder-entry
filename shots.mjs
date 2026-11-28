@@ -19,6 +19,7 @@ for (const s of SHOTS) {
   const png = `/tmp/bf-shot-${s.file}.png`;
   execFileSync(CHROME, [
     '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
+    '--virtual-time-budget=4000',
     `--window-size=${s.width},${s.height}`, `--screenshot=${png}`,
     `${BASE}/${s.hash}`,
   ], { stdio: 'ignore' });

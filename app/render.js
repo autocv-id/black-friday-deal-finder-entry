@@ -17,6 +17,44 @@ import { listPage, dealPage, comparePage, compareDetail, missingPage } from './v
 const app = document.getElementById('app');
 const groups = groupByProduct(deals);
 const showdownList = showdowns(deals);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Dealt moment (word-highlight): each word of the statement turns to full
+// ink as it crosses the middle of the screen, and runs back on the way up.
+// Under reduced motion every word is lit from the start.
+function armMoment() {
+  const st = app.querySelector('.statement');
+  if (!st || st.dataset.armed) return;
+  st.dataset.armed = '1';
+  const words = st.textContent.trim().split(/\s+/);
+  st.innerHTML = words
+    .map((w) => `<span class="w${w === 'real.' ? ' strong' : ''}">${w}</span>`)
+    .join(' ');
+  if (reducedMotion) st.querySelectorAll('.w').forEach((w) => w.classList.add('lit'));
+}
+function lightMoment() {
+  if (reducedMotion) return;
+  const st = app.querySelector('.statement');
+  if (!st) return;
+  const mid = window.innerHeight * 0.5;
+  st.querySelectorAll('.w').forEach((w) => {
+    const r = w.getBoundingClientRect();
+    w.classList.toggle('lit', r.top + r.height / 2 < mid);
+  });
+}
+let momentTick = false;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (momentTick) return;
+    momentTick = true;
+    requestAnimationFrame(() => {
+      momentTick = false;
+      lightMoment();
+    });
+  },
+  { passive: true },
+);
 
 function counts() {
   return {
@@ -68,6 +106,8 @@ function renderBoardRows(state) {
   const scroll = window.scrollY;
   app.innerHTML = html;
   wireControls(state);
+  armMoment();
+  lightMoment();
   const q = app.querySelector('#q');
   if (q) {
     q.focus();
@@ -105,6 +145,8 @@ function render() {
     wireControls(state);
   }
   window.scrollTo(0, 0);
+  armMoment();
+  lightMoment();
   window.__shotReady = true;
 }
 

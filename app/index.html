@@ -1,22 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-buttons="tonal">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <title>Checked Friday — Black Friday deals, checked 28 Nov 2026</title>
 <meta name="description" content="Black Friday deals at named stores, each price checked on 28 Nov 2026, with an honest verdict on whether it is really a deal.">
+<meta name="theme-color" content="#f7f9f8">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script type="module" src="render.js"></script>
 </head>
 <body>
-<header class="site-header">
-  <a class="wordmark" href="#/">Checked Friday</a>
-  <p class="tagline">Black Friday deals, checked 28 Nov 2026</p>
+<!-- taste-skill deal: palette teal-on-paper, type familjen, hero collage, nav nav-split,
+     footer footer-columns, close close-word, rhythm surface-pairs, buttons tonal, mark ring.
+     Waivers (competition rules outrank taste): no webfont load, no kit CSS/JS copy,
+     compact hero, no photographs, board height follows the data. See .taste-skill/plan.md. -->
+<header class="site-header nav nav--split">
+  <div class="wrap">
+    <a class="skip-link" href="#app">Skip to deals</a>
+    <a class="wordmark" href="#/"><span class="mark" data-mark="ring" aria-hidden="true"></span>Checked Friday</a>
+    <nav aria-label="Sections">
+      <a href="#/">Deals</a>
+      <a href="#/compare">Showdowns</a>
+    </nav>
+    <p class="tagline">Every price checked at the store</p>
+  </div>
 </header>
 <main id="app"></main>
-<footer>
-  <p>Prices were read at the store or in a deals source that names the store, on 28 Nov 2026. A discount is always the sale price against the usual price shown beside it. Verdicts are our own reading of the evidence on each deal.</p>
-  <p>Design follows the unslop approach by Damir Sokolovsky (CC BY 4.0). Checked Friday is not affiliated with any store named here.</p>
+<footer class="closing">
+  <div class="wrap">
+    <div class="close close-word">
+      <h2>Same product, different stores.</h2>
+      <p>The cheapest store wins. See them all side by side.</p>
+      <p><a class="btn btn--primary" href="#/compare">See every showdown</a></p>
+      <p class="close-name" aria-hidden="true">Checked Friday</p>
+    </div>
+    <div class="footer-rest">
+    <div class="footer-cols">
+      <div>
+        <h3>Deals</h3>
+        <ul>
+          <li><a href="#/">All deals</a></li>
+          <li><a href="#/compare">Showdowns</a></li>
+          <li><a href="#/?real=1">Real deals only</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>How we check</h3>
+        <p>Prices were read at the store or in a deals source that names the store, on 28 Nov 2026. A discount is always the sale price against the usual price shown beside it. Verdicts are our own reading of the evidence on each deal.</p>
+      </div>
+      <div>
+        <h3>About Checked Friday</h3>
+        <p>Checked Friday is not affiliated with any store named here.</p>
+      </div>
+    </div>
+    <p class="legal">Checked Friday · 2026 · Design follows the unslop approach by Damir Sokolovsky (CC BY 4.0).</p>
+    </div>
+  </div>
 </footer>
 </body>
 </html>
