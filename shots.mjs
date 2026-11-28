@@ -12,7 +12,7 @@ const SHOTS = [
   { file: '1-board', hash: '#/', width: 1280, height: 800 },
   { file: '2-filtered', hash: '#/?min=40&sort=off', width: 1280, height: 800 },
   { file: '3-detail', hash: '#/deal/airpods-pro-3-amazon', width: 1280, height: 800 },
-  { file: '4-phone', hash: '#/deal/airpods-pro-3-amazon', width: 390, height: 844 },
+  { file: '4-phone', hash: '#/', width: 390, height: 844 },
 ];
 
 for (const s of SHOTS) {

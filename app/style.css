@@ -214,9 +214,14 @@ footer p { margin: 0 0 8px; max-width: 72ch; }
   main { padding: 16px 16px 32px; }
   h1 { font-size: 26px; }
   .grid { grid-template-columns: 1fr; }
+  /* Filters compress to a two-column grid on phones so the board itself —
+     with real deals on it — is visible in the first screen, not just the
+     filter panel. */
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+  .controls label { width: auto; }
+  .controls label:first-child { grid-column: 1 / -1; }
+  .controls label.check { width: auto; grid-column: 1 / -1; }
   input[type="search"] { min-width: 0; width: 100%; }
-  .controls label { width: 100%; }
-  .controls label.check { width: auto; }
   .price .now { font-size: 22px; }
   .price.big .now { font-size: 28px; }
   .facts { grid-template-columns: 1fr; gap: 4px; }

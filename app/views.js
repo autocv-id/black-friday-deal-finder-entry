@@ -61,6 +61,7 @@ export function showdownCard(g) {
 export function listPage(deals, shown, state, counts) {
   const newLow = deals.filter((d) => d.verdict === 'NEW LOW').length;
   const strong = deals.filter((d) => d.verdict === 'STRONG').length;
+  const inflated = deals.filter((d) => d.verdict === 'INFLATED').length;
   const showdownHtml = counts.showdowns.length
     ? `<section aria-label="Same product, different stores"><h2>Same product, different stores</h2>
 <p class="section-note">We checked the same product at two or more stores. The cheapest one wins.</p>
@@ -69,7 +70,7 @@ export function listPage(deals, shown, state, counts) {
     : '';
   return `<section class="intro">
   <h1>Black Friday deals, checked today</h1>
-  <p class="lede">${deals.length} deals at ${counts.stores} stores, checked 28 Nov 2026. Every price was read at the store or in a deals source that names the store. ${newLow} new lows, ${strong} strong deals — and the routine ones are labelled as routine.</p>
+  <p class="lede">${deals.length} deals at ${counts.stores} stores, checked 28 Nov 2026 — ${usd(counts.totalSaved)} in total savings. ${newLow} new lows, ${strong} strong deals, ${inflated} inflated prices called out — and the routine ones are labelled as routine.</p>
 </section>
 <section aria-label="Filters" class="controls">
   <label>Search <input id="q" type="search" value="${escape(state.q)}" placeholder="Search products, stores"></label>
@@ -130,6 +131,7 @@ export function dealPage(d, siblings) {
     <dt>Discount</dt><dd class="num">${percentOff(d)}% off, save ${usd(saved(d))}</dd>
     <dt>Checked</dt><dd>${day(d.checked)}</dd>
     <dt>Read in</dt><dd>${escape(d.source)}</dd>
+    <dt>Price history</dt><dd>${escape(d.history || 'Unknown')}</dd>
   </dl>
   <p><a class="store-link primary" href="${escape(d.url)}" rel="noopener">Find it at ${escape(d.store)}</a></p>
 </article>

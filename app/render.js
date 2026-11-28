@@ -10,7 +10,7 @@
 
 import { deals } from './data.js';
 import { applyFilters, categoriesOf, storesOf, stateFromHash, stateToQuery } from './filters.js';
-import { sortDeals } from './score.js';
+import { sortDeals, saved } from './score.js';
 import { groupByProduct, showdowns } from './compare.js';
 import { listPage, dealPage, comparePage, compareDetail, missingPage } from './views.js';
 
@@ -24,6 +24,7 @@ function counts() {
     categories: categoriesOf(deals),
     storesList: storesOf(deals),
     showdowns: showdownList,
+    totalSaved: deals.reduce((s, d) => s + saved(d), 0),
   };
 }
 

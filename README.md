@@ -6,11 +6,12 @@
 
 # Checked Friday — Black Friday deals, checked 28 Nov 2026
 
-A Black Friday and Cyber Monday deal finder. Every deal lists its product,
-its store, a link to the product at that store, the sale price, the usual
-price, the discount (computed from the two prices, never typed in), when its
-price was checked, and where the price was read — plus an honest verdict on
-whether it is really a deal.
+A Black Friday and Cyber Monday deal finder: 99 deals at 10 stores, $25,185.82
+in total savings, 34 new lows and 9 inflated prices called out. Every deal
+lists its product, its store, a link to the product at that store, the sale
+price, the usual price, the discount (computed from the two prices, never
+typed in), when its price was checked, and where the price was read — plus an
+honest verdict on whether it is really a deal.
 
 ## How to run it
 
@@ -28,9 +29,10 @@ network request while it runs: the deals live in `app/data.js`.
 - "Real deals only" — hides ROUTINE and INFLATED deals
 - A verdict on every deal: NEW LOW, STRONG, ROUTINE or INFLATED, with one
   line of evidence each
-- Showdowns: the same product checked at two or more stores, with the
-  cheapest store marked and the spread in dollars
-- A detail page per deal (`#/deal/<id>`) and per showdown (`#/compare/<product>`)
+- Showdowns: 17 products checked at two or more stores, 12 with a priced
+  gap of $1 or more, with the cheapest store marked and the spread in dollars
+- A detail page per deal (`#/deal/<id>`, with a price-history note) and per
+  showdown (`#/compare/<product>`)
 
 ## Method
 
